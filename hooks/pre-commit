@@ -7,3 +7,11 @@ files=$(git diff --cached --name-only --diff-filter=ACM)
 if [ -z "$files" ]; then 
     exit 0
 fi 
+
+fail=0
+
+for file in $files; do 
+    if file "$file" | grep -q "text"; then
+
+    fi
+done
