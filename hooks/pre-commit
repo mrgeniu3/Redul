@@ -10,7 +10,10 @@ fi
 
 fail=0
 
-for file in $files; do 
+for file in $files; do
+
+    git show ":$file" > /tmp/redul_check
+    
     if file "$file" | grep -q "text"; then
         if grep -nE "^(<<<<<<<|=======|>>>>>>>)" "$file"; then
             echo "ERROR: merge conflict marker found in $file"
