@@ -17,7 +17,7 @@ for file in $files; do
             fail=1
         fi
 
-        if grep -nE "(consol\.log|debugger|print\(\"debug)" "$file"; then
+        if grep -nE "(console\.log|debugger|print\(\"debug)" "$file"; then
             echo "ERROR: debug code found in $file"
             fail=1
         fi
