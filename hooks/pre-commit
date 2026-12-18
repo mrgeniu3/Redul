@@ -36,3 +36,11 @@ for file in $files; do
         fail=1
     fi
 done
+
+if [ $fail -eq 1 ]; then
+    echo "" 
+    echo "commit stopped, fix the issues above"
+    exit 1
+fi
+
+exit 0
