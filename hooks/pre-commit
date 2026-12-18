@@ -28,4 +28,11 @@ for file in $files; do
         fi
     
     fi
+
+    size=$(stat -c%s "$file")
+
+    if [ "$size" -gt 5242880 ]; then
+        echo "ERROR: file is larger than 5MB: $file"
+        fail=1
+    fi
 done
