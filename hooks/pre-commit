@@ -14,28 +14,28 @@ for file in $files; do
 
     git show ":$file" > /tmp/redul_check
     
-    if file "$file" | grep -q "text"; then
-        if grep -nE "^(<<<<<<<|=======|>>>>>>>)" "$file"; then
-            echo "ERROR: merge conflict marker found in $file"
+    if file /tmp/redul_check | grep -q "text"; then
+        if grep -nE "^(<<<<<<<|=======|>>>>>>>)" /tmp/redul_check; then
+            echo "ERROR: merge conflict marker found in /tmp/redul_check"
             fail=1
         fi
 
-        if grep -nE "(console\.log|debugger|print\(\"debug)" "$file"; then
-            echo "ERROR: debug code found in $file"
+        if grep -nE "(console\.log|debugger|print\(\"debug)" /tmp/redul_check; then
+            echo "ERROR: debug code found in /tmp/redul_check"
             fail=1
         fi
 
-        if grep -nE " +$" "$file"; then
-            echo "ERROR: trailing whitespace found in $file"
+        if grep -nE " +$" /tmp/redul_check; then
+            echo "ERROR: trailing whitespace found in /tmp/redul_check"
             fail=1
         fi
     
     fi
 
-    size=$(stat -c%s "$file")
+    size=$(stat -c%s /tmp/redul_check)
 
     if [ "$size" -gt 5242880 ]; then
-        echo "ERROR: file is larger than 5MB: $file"
+        echo "ERROR: file is larger than 5MB: /tmp/redul_check"
         fail=1
     fi
 done
