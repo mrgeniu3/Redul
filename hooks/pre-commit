@@ -21,6 +21,11 @@ for file in $files; do
             echo "ERROR: debug code found in $file"
             fail=1
         fi
-        
+
+        if grep -nE " +$" "$file"; then
+            echo "ERROR: trailing whitespace found in $file"
+            fail=1
+        fi
+    
     fi
 done
