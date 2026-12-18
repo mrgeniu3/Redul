@@ -3,3 +3,7 @@
 # check staged files
 
 files=$(git diff --cached --name-only --diff-filter=ACM)
+
+if [ -z "$files" ]; then 
+    exit 0
+fi 
