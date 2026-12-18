@@ -16,17 +16,17 @@ for file in $files; do
     
     if file /tmp/redul_check | grep -q "text"; then
         if grep -nE "^(<<<<<<<|=======|>>>>>>>)" /tmp/redul_check; then
-            echo "ERROR: merge conflict marker found in /tmp/redul_check"
+            echo "ERROR: merge conflict marker found in $file"
             fail=1
         fi
 
         if grep -nE "(console\.log|debugger|print\(\"debug)" /tmp/redul_check; then
-            echo "ERROR: debug code found in /tmp/redul_check"
+            echo "ERROR: debug code found in $file"
             fail=1
         fi
 
         if grep -nE " +$" /tmp/redul_check; then
-            echo "ERROR: trailing whitespace found in /tmp/redul_check"
+            echo "ERROR: trailing whitespace found in $file"
             fail=1
         fi
     
@@ -38,6 +38,8 @@ for file in $files; do
         echo "ERROR: file is larger than 5MB: /tmp/redul_check"
         fail=1
     fi
+
+    rm -f /tmp/redul_check
 done
 
 if [ $fail -eq 1 ]; then
