@@ -1,6 +1,9 @@
 # Redul from Geniu3
 Basic pre-commit and pre-push hooks in Bash.
 
+# Project Logo 
+![Alt text describing the image](images/Redul.png)
+
 # About project 
 It's my First project of Git hook in the Bash, and I hope that I did great. If any Problem happened, Please Inform me directly with this Whatsapp ID: "mr.geniu3" or with this email: "qubadi52@gmail.com"
 
