@@ -1,0 +1,21 @@
+
+#!/bin/bash
+
+while read local_ref local_sha remote_ref remote_sha
+do
+    case "$remote_ref" in
+        refs/heads/main|refs/heads/master)
+            echo "You are about to push to $remote_ref."
+
+            printf "Are you sure? (y/n): "
+            read answer < /dev/tty
+
+            if [[ "$answer" != "y" && "$answer" != "Y" ]]; then
+                echo "Push stopped."
+                exit 1
+            fi
+            ;;
+    esac
+done
+
+exit 0

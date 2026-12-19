@@ -15,14 +15,13 @@ do
         continue
     fi
 
-
     if grep -Eq '^(<<<<<<<|=======|>>>>>>>)' "$file_name"; then
         echo "Merge conflict found: $file_name"
         has_error=1
     fi
 
-    if [[ "$file_name" != "hooks/pre-commit" ]] &&
-       grep -En 'console\.log|debug''ger|print\("debug' "$file_name"; then
+    if [[ "$file_name" != "hooks/pre-commit" && "$file_name" != "hooks/pre-push" ]] &&
+        grep -En 'console\.log|debugger|print\("debug' "$file_name"; then
         echo "Remove debug code from $file_name"
         has_error=1
     fi
