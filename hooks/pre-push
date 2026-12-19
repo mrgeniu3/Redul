@@ -1,24 +1,14 @@
 
 #!/bin/bash
 
-while read -r local_ref local_sha remote_ref remote_sha
+while read local_ref local_sha remote_ref remote_sha
 do
     case "$remote_ref" in
         refs/heads/main|refs/heads/master)
             echo "You are about to push to $remote_ref."
 
-            # Check whether an interactive terminal is available
-            if ! [ -t 0 ] && ! [ -e /dev/tty ]; then
-                echo "No terminal available. Push cancelled."
-                exit 1
-            fi
-
             printf "Are you sure? (y/n): "
-
-            if ! read -r answer < /dev/tty; then
-                echo "Unable to read confirmation. Push cancelled."
-                exit 1
-            fi
+            read answer < /dev/tty
 
             if [[ "$answer" != "y" && "$answer" != "Y" ]]; then
                 echo "Push stopped."
