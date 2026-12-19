@@ -1,0 +1,24 @@
+# 1
+When I start to find Idea, one person from my Team
+give me this Idea to create pre-commit and pre-push 
+because we need an Idea to got more bits.
+
+# 2
+in this time we start to create file and folder, and 
+start coding in pre-commit but from first up to end 
+the pre-commit had error and it is my first project in 
+the whole time that I work in the case of Software Programing
+but I finished all error and reach to end.
+
+# 3
+the pre-push comes that help has to remove errors but it
+also create error for has but it also finished.
+
+# 4
+In the last we create install.sh that was easy, and 
+write the README.md.
+
+# 5
+when everything finished I start to write all thing that
+I do in this 2 days, in the notes.txt.
+
