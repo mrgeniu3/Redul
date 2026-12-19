@@ -22,3 +22,11 @@ write the README.md.
 when everything finished I start to write all thing that
 I do in this 2 days, in the notes.txt.
 
+# 6
+and also it need to mention that it's my first project of Git hook,
+by this case if any problem comes inform me because I test this project
+in my computer and also in one of my React+Vite project, it work great
+this OS I used is Kali Linux, and it is my suggestion that if problem 
+happend, I'm ready to check:
+What'sapp profile: mr.geniu3
+My Public email: qubadi52@gmail.com
