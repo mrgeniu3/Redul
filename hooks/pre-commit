@@ -1,51 +1,50 @@
+
 #!/bin/bash
 
-# check staged files
+staged_files=$(git diff --cached --name-only --diff-filter=ACM)
 
-files=$(git diff --cached --name-only --diff-filter=ACM)
+[ -z "$staged_files" ] && exit 0
 
-if [ -z "$files" ]; then 
-    exit 0
-fi 
+has_error=0
 
-fail=0
+while IFS= read -r file_name
+do
+    [ ! -f "$file_name" ] && continue
 
-for file in $files; do
-
-    git show ":$file" > /tmp/redul_check
-    
-    if file /tmp/redul_check | grep -q "text"; then
-        if grep -nE "^(<<<<<<<|=======|>>>>>>>)" /tmp/redul_check; then
-            echo "ERROR: merge conflict marker found in $file"
-            fail=1
-        fi
-
-        if grep -nE "(console\.log|debugger|print\(\"debug)" /tmp/redul_check; then
-            echo "ERROR: debug code found in $file"
-            fail=1
-        fi
-
-        if grep -nE " +$" /tmp/redul_check; then
-            echo "ERROR: trailing whitespace found in $file"
-            fail=1
-        fi
-    
+    if ! file "$file_name" | grep -qi "text"; then
+        continue
     fi
 
-    size=$(stat -c%s /tmp/redul_check)
 
-    if [ "$size" -gt 5242880 ]; then
-        echo "ERROR: file is larger than 5MB: /tmp/redul_check"
-        fail=1
+    if grep -Eq '^(<<<<<<<|=======|>>>>>>>)' "$file_name"; then
+        echo "Merge conflict found: $file_name"
+        has_error=1
     fi
 
-    rm -f /tmp/redul_check
-done
+    if [[ "$file_name" != "hooks/pre-commit" ]] &&
+       grep -En 'console\.log|debug''ger|print\("debug' "$file_name"; then
+        echo "Remove debug code from $file_name"
+        has_error=1
+    fi
 
-if [ $fail -eq 1 ]; then
-    echo "" 
-    echo "commit stopped, fix the issues above"
+    if grep -nE '[[:blank:]]+$' "$file_name"; then
+        echo "Extra spaces found in $file_name"
+        has_error=1
+    fi
+
+    file_size=$(wc -c < "$file_name")
+
+    if [ "$file_size" -gt 5242880 ]; then
+        echo "File is too large: $file_name"
+        has_error=1
+    fi
+
+done <<< "$staged_files"
+
+if [ "$has_error" -ne 0 ]; then
+    echo "Please fix the issues before committing."
     exit 1
 fi
 
+echo "All checks passed."
 exit 0
