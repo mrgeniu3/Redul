@@ -4,6 +4,13 @@ Basic pre-commit and pre-push hooks in Bash.
 
 ## About Project
 
+# Project Logo
+![Alt text describing the image](images/Redul.png)
+
+# About project
+It's my First project of Git hook in the Bash, and I hope that I did great. If any Problem happened, Please Inform me directly with this Whatsapp ID: "mr.geniu3" or with this email: "qubadi52@gmail.com"
+
+
 It's my first Git hooks project written in Bash, and I hope I did a great job.
 
 If you encounter any problems, please inform me directly through this WhatsApp ID: "mr.geniu3" or email: "qubadi52@gmail.com".
@@ -42,4 +49,10 @@ Run these commands from the root of a Git repository:
 ```bash
 chmod +x hooks/install.sh
 ./hooks/install.sh
+```
+chmod +x install.sh
+```
+
+```bash
+./install.sh
 ```
