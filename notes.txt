@@ -1,12 +1,12 @@
 # 1
 When I start to find Idea, one person from my Team
-give me this Idea to create pre-commit and pre-push 
+give me this Idea to create pre-commit and pre-push
 because we need an Idea to got more bits.
 
 # 2
-in this time we start to create file and folder, and 
-start coding in pre-commit but from first up to end 
-the pre-commit had error and it is my first project in 
+in this time we start to create file and folder, and
+start coding in pre-commit but from first up to end
+the pre-commit had error and it is my first project in
 the whole time that I work in the case of Software Programing
 but I finished all error and reach to end.
 
@@ -15,7 +15,7 @@ the pre-push comes that help has to remove errors but it
 also create error for has but it also finished.
 
 # 4
-In the last we create install.sh that was easy, and 
+In the last we create install.sh that was easy, and
 write the README.md.
 
 # 5
@@ -26,7 +26,14 @@ I do in this 2 days, in the notes.txt.
 and also it need to mention that it's my first project of Git hook,
 by this case if any problem comes inform me because I test this project
 in my computer and also in one of my React+Vite project, it work great
-this OS I used is Kali Linux, and it is my suggestion that if problem 
+this OS I used is Kali Linux, and it is my suggestion that if problem
 happend, I'm ready to check:
 What'sapp profile: mr.geniu3
 My Public email: qubadi52@gmail.com
+
+# 7
+Today I fix the README.md spelling, because My English isn't good, and
+also I test my code about 5 hours, because of taking demo, and test
+the ./hooks/install.sh........... and this project help me to know
+that some times people need to work hard on something that look easy
+but in reality isn't easy.
