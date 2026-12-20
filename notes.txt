@@ -37,3 +37,6 @@ also I test my code about 5 hours, because of taking demo, and test
 the ./hooks/install.sh........... and this project help me to know
 that some times people need to work hard on something that look easy
 but in reality isn't easy.
+
+# 8
+I used "translate.google.com" to help correct my spelling because my English writing isn't very good.
