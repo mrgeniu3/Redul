@@ -1,7 +1,5 @@
 #!/bin/bash
 
-# Check staged files
-
 fail=0
 temp_list=$(mktemp) || {
     echo "ERROR: could not create temporary file"
@@ -33,14 +31,13 @@ while IFS= read -r -d '' file; do
             fail=1
         fi
 
-        # Check debug code
         if [[ "$file" != "hooks/pre-commit" ]] &&
            grep -nE '(console\.log|debugger|print\("debug)' "$temp_file"; then
             echo "ERROR: debug code found in $file"
             fail=1
         fi
 
-        # Check trailing spaces and tabs
+
         if grep -nE '[[:blank:]]+$' "$temp_file"; then
             echo "ERROR: trailing whitespace found in $file"
             fail=1
@@ -48,7 +45,6 @@ while IFS= read -r -d '' file; do
 
     fi
 
-    # Check file size (5 MB)
     size=$(stat -c%s "$temp_file")
 
     if [ "$size" -gt 5242880 ]; then
