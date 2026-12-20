@@ -2,8 +2,6 @@
 
 Basic pre-commit and pre-push hooks in Bash.
 
-## About Project
-
 # Project Logo
 ![Alt text describing the image](images/Redul.png)
 
@@ -49,10 +47,4 @@ Run these commands from the root of a Git repository:
 ```bash
 chmod +x hooks/install.sh
 ./hooks/install.sh
-```
-chmod +x install.sh
-```
-
-```bash
-./install.sh
-```
+``` 
