@@ -20,7 +20,7 @@ write the README.md.
 
 # 5
 when everything finished I start to write all thing that
-I do in this 2 days, in the notes.txt.
+I do, in this 2 days, in the notes.txt.
 
 # 6
 and also it need to mention that it's my first project of Git hook,
@@ -40,3 +40,7 @@ but in reality isn't easy.
 
 # 8
 I used "translate.google.com" to help correct my spelling because my English writing isn't very good.
+
+# 9
+The demo take my 1 day time. 
+Today I want to ship everything, and it need to mention that my 50% code was written in the code editor, and 50% written in the Terminal..... also this project debug got a lot of time more than the time of project.
